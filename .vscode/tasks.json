@@ -1,0 +1,43 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "cppbuild",
+            "label": "Compilar DAW_PROJECT con GLAD",
+            "command": "/usr/bin/g++",
+            "args": [
+                "-fdiagnostics-color=always",
+                "-g",
+
+                // Source files
+                "${workspaceFolder}/main.cpp",
+                "${workspaceFolder}/lib/imgui/*.cpp",
+                "${workspaceFolder}/glad/glad.c",
+
+                // Include paths
+                "-I${workspaceFolder}",
+                "-I${workspaceFolder}/lib/imgui",
+                "-I${workspaceFolder}/glad/include",
+
+                // Output path
+                "-o", "${workspaceFolder}/DAW_PROJECT",
+
+                // Libraries (Se agregó -lportaudio al final)
+                "-lglfw", 
+                "-lGL", 
+                "-ldl", 
+                "-lpthread", 
+                "-lportaudio"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": ["$gcc"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Compilación con GLAD + ImGui + GLFW + PortAudio."
+        }
+    ]
+}
